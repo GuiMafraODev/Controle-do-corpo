@@ -1,0 +1,29 @@
+# Gera um APK de teste no GitHub (grátis em repositório público/privado dentro da cota).
+# Uso: aba Actions → "APK de teste" → Run workflow → baixe o artefato ao terminar.
+name: APK de teste
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - run: npm test
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_PUBLIC_AI_PROXY_URL: ${{ vars.AI_PROXY_URL }}
+      - run: ./gradlew assembleRelease --no-daemon
+        working-directory: android
+        env:
+          EXPO_PUBLIC_AI_PROXY_URL: ${{ vars.AI_PROXY_URL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ControleDoCorpo-apk
+          path: android/app/build/outputs/apk/release/*.apk
