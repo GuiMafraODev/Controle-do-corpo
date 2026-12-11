@@ -9,12 +9,16 @@ jobs:
       - name: Baixar repositório
         uses: actions/checkout@v4
 
-      - name: Extrair ControleDoCorpo.zip e enviar
+      - name: Corrigir submódulo e mover arquivos para a raiz
         run: |
-          unzip -o ControleDoCorpo.zip
-          rm ControleDoCorpo.zip
+          git rm --cached -f ControleDoCorpo || true
+          rm -rf ControleDoCorpo/.git
+          shopt -s dotglob
+          mv ControleDoCorpo/* .
+          rmdir ControleDoCorpo
+          rm -rf .github
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add .
-          git commit -m "Descompacta ControleDoCorpo.zip"
+          git commit -m "Extrai arquivos reais do projeto para a raiz"
           git push
