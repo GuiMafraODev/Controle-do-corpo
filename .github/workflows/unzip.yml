@@ -6,19 +6,24 @@ jobs:
   unzip:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar repositório
-        uses: actions/checkout@v4
+      - name: Baixar repositório completo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - name: Corrigir submódulo e mover arquivos para a raiz
+      - name: Extrair do commit original e limpar
         run: |
+          FIRST_COMMIT=$(git rev-list --max-parents=0 HEAD)
+          git checkout $FIRST_COMMIT -- ControleDoCorpo.zip
+          unzip -o ControleDoCorpo.zip
+          rm -f ControleDoCorpo.zip
           git rm --cached -f ControleDoCorpo || true
           rm -rf ControleDoCorpo/.git
-          shopt -s dotglob
-          mv ControleDoCorpo/* .
-          rmdir ControleDoCorpo
+          cp -r ControleDoCorpo/. .
+          rm -rf ControleDoCorpo
           rm -rf .github
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git add .
+          git add -A
           git commit -m "Extrai arquivos reais do projeto para a raiz"
           git push
