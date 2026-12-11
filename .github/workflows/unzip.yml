@@ -1,0 +1,20 @@
+name: Descompactar ControleDoCorpo
+on:
+  workflow_dispatch:
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Extrair ControleDoCorpo.zip e enviar
+        run: |
+          unzip -o ControleDoCorpo.zip
+          rm ControleDoCorpo.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Descompacta ControleDoCorpo.zip"
+          git push
