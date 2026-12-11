@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "ControleDoCorpo",
+    "slug": "ControleDoCorpo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.controledocorpo.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.controledocorpo.app",
+      "permissions": [
+        "CAMERA",
+        "VIBRATE",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O ControleDoCorpo usa a câmera para ler códigos de barras e fotografar refeições."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite escolher fotos de refeições para análise.",
+          "cameraPermission": "O ControleDoCorpo usa a câmera para fotografar refeições."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "scheme": "controledocorpo",
+    "extra": {
+      "aiProxyUrl": "",
+      "appId": "controledocorpo"
+    }
+  }
+}

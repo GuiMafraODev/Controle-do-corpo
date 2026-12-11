@@ -1,0 +1,20 @@
+name = "controledocorpo-ai"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+APP_ID = "controledocorpo"
+MODEL = "claude-haiku-5-5"
+DAILY_LIMIT = "25"
+# Domínios da versão web separados por vírgula ("*" libera todos)
+ALLOWED_ORIGINS = "*"
+
+# Limite diário por aparelho (recomendado). Crie com:
+#   npx wrangler kv namespace create RATE
+# e descomente com o id retornado:
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "COLE_O_ID_AQUI"
+
+# A chave NÃO fica aqui. Configure como segredo:
+#   npx wrangler secret put ANTHROPIC_API_KEY
